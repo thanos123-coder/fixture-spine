@@ -1,0 +1,62 @@
+{
+  "title": "The fixture budget shrinks",
+  "note": "Reduce the budget from 4 rows to 3. Shop keeps cart and user, leaving only one slot for the two extra rows Pay needs.",
+  "input": {
+    "records": [
+      {
+        "id": "user",
+        "parents": ""
+      },
+      {
+        "id": "cart",
+        "parents": "user"
+      },
+      {
+        "id": "order",
+        "parents": "user"
+      },
+      {
+        "id": "item",
+        "parents": "order"
+      }
+    ],
+    "cases": [
+      {
+        "name": "shop",
+        "roots": "cart",
+        "priority": 3,
+        "required": true
+      },
+      {
+        "name": "pay",
+        "roots": "item",
+        "priority": 4,
+        "required": false
+      }
+    ],
+    "plan": [
+      {
+        "budget": 3
+      }
+    ]
+  },
+  "table": "coverage",
+  "expected": [
+    {
+      "name": "shop",
+      "required": true,
+      "decision": "required",
+      "closureSize": 2,
+      "extra": 0,
+      "missing": ""
+    },
+    {
+      "name": "pay",
+      "required": false,
+      "decision": "over budget",
+      "closureSize": 3,
+      "extra": 2,
+      "missing": ""
+    }
+  ]
+}

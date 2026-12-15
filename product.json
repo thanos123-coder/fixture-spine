@@ -1,0 +1,34 @@
+{
+  "name": "Fixture Spine",
+  "slug": "fixture-spine",
+  "job": "Build compact shareable reproductions of data bugs while preserving relationships and mandatory examples.",
+  "category": "Engineering and data",
+  "color": "#584299",
+  "tint": "#eeeaff",
+  "story": "A QA engineer needs a portable dataset for two scenarios that share a customer and products. A row budget of six should count shared parents just once.",
+  "tables": {
+    "records": "id is unique and parents lists comma-separated IDs needed by the row. The id field cannot contain commas or leading or trailing whitespace.",
+    "cases": "name labels a scenario, roots lists its required rows, priority weights benefit and required locks inclusion.",
+    "plan": "One row supplies the row budget."
+  },
+  "method": "Walk each dependency closure with a visited set. Preserve missing IDs. Union mandatory closures first and explain infeasibility. Rank optional complete scenarios by priority per additional row and admit those that fit.",
+  "handoff": "Send the manifest and coverage ledger to the fixture author. Repair missing parent links and rerun before extracting any data.",
+  "limits": "Only supplied edges count. This method neither extracts nor anonymizes data. The optional ordering is greedy.",
+  "checks": "A shared parent counts once. A cycle terminates. A missing required ancestor blocks approval.",
+  "pilot": "Compare final fixture size and scenario coverage with independent exports of every case.",
+  "review": {
+    "change": "Added impact by record and by selected case, with exact decimal priority comparisons and a smallest-manifest tie break.",
+    "guide": "Use recordImpact to see how many selected cases depend on a row. Check caseImpact for the rows that could be released by dropping one optional case while keeping all other selections.",
+    "test": "When a single row earns 0.3 and two rows earn 0.2 plus 0.1, the result retains the single row with zero spurious gain. A shared parent stays allocated when one case is removed.",
+    "limit": "Releasable counts describe one removal at a time. Row counts do not measure serialized bytes, and per-record priorities overlap."
+  },
+  "upgrade": {
+    "table": "comparison",
+    "title": "Maximize covered priority per fixture",
+    "guide": "Compare selectedPriority with the greedy result. Export recommendedManifest and review selectedCases for the chosen complete closures. A blocked method means a mandatory case needs attention first.",
+    "example": "With a limit of three rows, two cases worth 6 each sharing all three records beat a single separate row worth 4.",
+    "change": "Added joint selection of overlapping case closures, including a separate recommended record manifest.",
+    "limit": "The exact branch search is limited to 18 optional cases and five million estimated operations. Counted IDs do not measure storage or disclosure risk."
+  },
+  "tip": "Compare closure size with extra rows. Required cases can have zero extra rows because their records have already been reserved."
+}

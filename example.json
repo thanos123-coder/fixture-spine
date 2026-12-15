@@ -1,0 +1,39 @@
+{
+  "records": [
+    {
+      "id": "user",
+      "parents": ""
+    },
+    {
+      "id": "cart",
+      "parents": "user"
+    },
+    {
+      "id": "order",
+      "parents": "user"
+    },
+    {
+      "id": "item",
+      "parents": "order"
+    }
+  ],
+  "cases": [
+    {
+      "name": "shop",
+      "roots": "cart",
+      "priority": 3,
+      "required": true
+    },
+    {
+      "name": "pay",
+      "roots": "item",
+      "priority": 4,
+      "required": false
+    }
+  ],
+  "plan": [
+    {
+      "budget": 4
+    }
+  ]
+}
